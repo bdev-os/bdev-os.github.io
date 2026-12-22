@@ -1,6 +1,6 @@
 <div align="center">
 
-  # BDEV Open Source Ecosystem (`bdev-os.github.io`)
+  # BDEV Open Source Ecosystem <br/>(`bdev-os.github.io`)
 
   **Official GitHub Pages portal for [os.braco.dev](https://os.braco.dev) — Open-source tools, CLI utilities, and developer workflows by BRACODEV (`BDEV`).**
 

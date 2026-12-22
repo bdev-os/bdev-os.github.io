@@ -22,14 +22,14 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
-      - name: Prepare public artifact
+      - name: Prepare dist artifact
         run: |
-          rm -rf public
-          mkdir -p public/assets/css public/assets/scripts public/assets/img
-          cp CNAME .nojekyll robots.txt sitemap.xml site.webmanifest favicon* apple-touch-icon.png logo.png public/ 2>/dev/null || true
-          cp -r assets/img/* public/assets/img/ 2>/dev/null || true
+          rm -rf dist
+          mkdir -p dist/assets/css dist/assets/scripts dist/assets/img
+          cp -r public/* dist/ 2>/dev/null || true
+          cp -r assets/img/* dist/assets/img/ 2>/dev/null || true
 
       - name: Minify HTML, CSS, and JS
         run: |
@@ -38,14 +38,14 @@ jobs:
             --remove-comments \
             --minify-css true \
             --minify-js true \
-            index.html -o public/index.html
-          npx --yes csso-cli assets/css/main.css -o public/assets/css/main.min.css
-          npx --yes terser assets/scripts/app.js --compress --mangle -o public/assets/scripts/app.min.js
-          sed -i 's|./assets/css/main.css|./assets/css/main.min.css|g; s|./assets/scripts/app.js|./assets/scripts/app.min.js|g' public/index.html
+            index.html -o dist/index.html
+          npx --yes csso-cli assets/css/main.css -o dist/assets/css/main.min.css
+          npx --yes terser assets/scripts/app.js --compress --mangle -o dist/assets/scripts/app.min.js
+          sed -i 's|./assets/css/main.css|./assets/css/main.min.css|g; s|./assets/scripts/app.js|./assets/scripts/app.min.js|g' dist/index.html
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: dist
 
   deploy:
     needs: build

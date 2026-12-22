@@ -39,7 +39,7 @@ jobs:
             --minify-css true \
             --minify-js true \
             index.html -o public/index.html
-          npx --yes csso assets/css/main.css -o public/assets/css/main.min.css
+          npx --yes csso-cli assets/css/main.css -o public/assets/css/main.min.css
           npx --yes terser assets/scripts/app.js --compress --mangle -o public/assets/scripts/app.min.js
           sed -i 's|./assets/css/main.css|./assets/css/main.min.css|g; s|./assets/scripts/app.js|./assets/scripts/app.min.js|g' public/index.html
 

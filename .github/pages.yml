@@ -1,0 +1,58 @@
+name: Build and Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Prepare public artifact
+        run: |
+          rm -rf public
+          mkdir -p public/assets/css public/assets/scripts public/assets/img
+          cp CNAME .nojekyll robots.txt sitemap.xml site.webmanifest favicon* apple-touch-icon.png logo.png public/ 2>/dev/null || true
+          cp -r assets/img/* public/assets/img/ 2>/dev/null || true
+
+      - name: Minify HTML, CSS, and JS
+        run: |
+          npx --yes html-minifier-terser \
+            --collapse-whitespace \
+            --remove-comments \
+            --minify-css true \
+            --minify-js true \
+            index.html -o public/index.html
+          npx --yes csso assets/css/main.css -o public/assets/css/main.min.css
+          npx --yes terser assets/scripts/app.js --compress --mangle -o public/assets/scripts/app.min.js
+          sed -i 's|./assets/css/main.css|./assets/css/main.min.css|g; s|./assets/scripts/app.js|./assets/scripts/app.min.js|g' public/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

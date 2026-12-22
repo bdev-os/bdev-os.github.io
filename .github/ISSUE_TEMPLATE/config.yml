@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Report
+    url: mailto:dev@braco.dev
+    about: Please report security vulnerabilities privately via email instead of opening a public issue.
+  - name: General Inquiries & Support
+    url: mailto:hi@braco.dev
+    about: For general questions about the bdev-os ecosystem or collaboration requests.
+  - name: BDEV Open Source Portal
+    url: https://os.braco.dev
+    about: Visit the official hub for documentation, standards, and ecosystem links.

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BDEV Open Source Ecosystem (bdev-os) — os.braco.dev</title>
+    <meta
+      name="description"
+      content="Open-source tools, CLI utilities, GitHub Actions, and developer workflows built in the open by BRACODEV (BDEV)."
+    />
+    <link rel="canonical" href="https://os.braco.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://os.braco.dev/" />
+    <meta property="og:title" content="BDEV Open Source Ecosystem (bdev-os)" />
+    <meta
+      property="og:description"
+      content="Open-source tools, CLI utilities, and developer workflows by BRACODEV (BDEV)."
+    />
+    <meta property="og:image" content="https://braco.dev/og-image.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "BDEV Open Source Ecosystem",
+        "alternateName": "bdev-os",
+        "url": "https://os.braco.dev",
+        "email": "hi@braco.dev",
+        "logo": "https://braco.dev/logo-square.webp",
+        "sameAs": [
+          "https://braco.dev",
+          "https://github.com/bdev-os",
+          "https://github.com/bracodev",
+          "https://github.com/bdev-ia",
+          "https://gitlab.com/bracodev"
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        --bg-primary: #09090b;
+        --bg-card: #18181b;
+        --bg-card-dark: #050507;
+        --border: #27272a;
+        --border-subtle: #1f1f23;
+        --text-primary: #fafafa;
+        --text-secondary: #a1a1aa;
+        --text-muted: #71717a;
+        --accent: #22d3ee;
+        --accent-dim: rgba(34, 211, 238, 0.1);
+        --accent-purple: #a855f7;
+        --gradient-1: linear-gradient(135deg, #22d3ee 0%, #a855f7 100%);
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .top-bar {
+        height: 3px;
+        width: 100%;
+        background: var(--gradient-1);
+      }
+
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 4rem;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .brand {
+        font-family: var(--font-mono);
+        font-weight: 600;
+        color: var(--text-primary);
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+
+      .brand span {
+        color: var(--accent);
+      }
+
+      nav a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        margin-left: 1.25rem;
+        transition: color 0.2s ease;
+      }
+
+      nav a:hover,
+      nav a:focus-visible {
+        color: var(--accent);
+        outline: none;
+      }
+
+      .hero {
+        padding: 4.5rem 0 3.5rem;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+        background: var(--accent-dim);
+        border: 1px solid rgba(34, 211, 238, 0.25);
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.25rem);
+        line-height: 1.1;
+        margin: 0 0 1rem;
+        letter-spacing: -0.03em;
+      }
+
+      .hero p {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        max-width: 640px;
+        margin: 0 0 2rem;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1.2rem;
+        border-radius: 8px;
+        font-size: 0.92rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #09090b;
+      }
+
+      .btn-primary:hover {
+        background: #06b6d4;
+        transform: translateY(-1px);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--text-primary);
+        border: 1px solid var(--border);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.25rem;
+        margin-top: 1.5rem;
+      }
+
+      .card {
+        position: relative;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        overflow: hidden;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--gradient-1);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .card:hover::before {
+        opacity: 1;
+      }
+
+      .card h2 {
+        font-size: 1.05rem;
+        margin: 0 0 0.5rem;
+        font-family: var(--font-mono);
+      }
+
+      .card p {
+        color: var(--text-secondary);
+        font-size: 0.92rem;
+        margin: 0 0 1rem;
+      }
+
+      .card a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-family: var(--font-mono);
+      }
+
+      footer {
+        margin-top: 4rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      footer a {
+        color: var(--text-secondary);
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar"></div>
+    <div class="container">
+      <header>
+        <a class="brand" href="https://os.braco.dev">bdev<span>-os</span></a>
+        <nav>
+          <a href="https://braco.dev/es">braco.dev</a>
+          <a href="https://github.com/bdev-os">GitHub</a>
+          <a href="https://github.com/bdev-ia">bdev-ia</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            <span>os.braco.dev &middot; Open Source Ecosystem</span>
+          </div>
+          <h1>Tools &amp; workflows built in the open.</h1>
+          <p>
+            Official open-source hub for <strong>BRACODEV (BDEV)</strong>. Reusable CLI utilities,
+            developer tooling, templates, and engineering standards maintained under clean, modular
+            architectures.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/bdev-os">Explore Repositories</a>
+            <a class="btn btn-outline" href="https://braco.dev/es">Main Hub (braco.dev)</a>
+          </div>
+        </section>
+
+        <section class="grid" aria-label="Ecosystem">
+          <article class="card">
+            <h2>bdev-os/.github</h2>
+            <p>Governance, security policy, contributing guidelines, and community health files.</p>
+            <a href="https://github.com/bdev-os/.github">View repository &rarr;</a>
+          </article>
+          <article class="card">
+            <h2>bdev-ia</h2>
+            <p>Local AI workflows, custom GGUF models, and coding agent utilities by BRACODEV.</p>
+            <a href="https://ia.braco.dev">ia.braco.dev &rarr;</a>
+          </article>
+          <article class="card">
+            <h2>Contact &amp; Security</h2>
+            <p>General inquiries via hi@braco.dev and private vulnerability reports via dev@braco.dev.</p>
+            <a href="mailto:dev@braco.dev">dev@braco.dev &rarr;</a>
+          </article>
+        </section>
+      </main>
+
+      <footer>
+        <span>&copy; 2026 BRACODEV (BDEV) &middot; MIT License</span>
+        <span>
+          <a href="https://braco.dev/es">ES</a> &middot;
+          <a href="https://braco.dev/en">EN</a> &middot;
+          <a href="mailto:hi@braco.dev">hi@braco.dev</a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>

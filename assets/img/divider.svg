@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4" width="1200" height="4" preserveAspectRatio="none" role="presentation">
+  <defs>
+    <linearGradient id="dividerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#09090b" stop-opacity="0" />
+      <stop offset="20%" stop-color="#27272a" stop-opacity="1" />
+      <stop offset="45%" stop-color="#22d3ee" stop-opacity="1" />
+      <stop offset="55%" stop-color="#a855f7" stop-opacity="1" />
+      <stop offset="80%" stop-color="#27272a" stop-opacity="1" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="1" width="1200" height="2" rx="1" fill="url(#dividerGradient)" />
+</svg>

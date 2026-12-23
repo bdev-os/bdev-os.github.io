@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BDEV Open Source Ecosystem (bdev-os) — .nojekyllos.braco.dev</title>
+    <title>BDEV Open Source Ecosystem (bdev-os) — os.braco.dev</title>
     <meta
       name="description"
       content="Open-source tools, CLI utilities, GitHub Actions, and developer workflows built in the open by BRACODEV (BDEV)."
@@ -94,6 +94,13 @@
   <body
     class="min-h-dvh flex flex-col bg-canvas text-ink font-sans antialiased overflow-x-hidden"
   >
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-xs focus:font-mono focus:font-semibold focus:text-canvas"
+    >
+      Skip to main content
+    </a>
+
     <div class="top-bar shrink-0"></div>
 
     <header
@@ -108,7 +115,7 @@
           aria-label="bdev-os home"
         >
           <img
-            src="/logo.png"
+            src="./logo.png"
             alt="bdev-os logo"
             class="h-16 w-16 rounded-md object-contain"
           />
@@ -136,20 +143,28 @@
       </div>
     </header>
 
-    <main class="flex-1 flex flex-col">
+    <main id="main-content" class="flex-1 flex flex-col">
       <section
-        class="hero-full relative w-full overflow-hidden border-b border-line shrink-0"
+        class="hero-full relative w-full shrink-0"
         aria-label="Hero banner"
       >
         <img
-          src="./assets/img/banner.webp"
+          src="/assets/img/banner.webp"
           alt="BDEV Open Source Ecosystem banner"
-          class="hero-full-img block w-full h-full object-cover object-center"
+          class="hero-full-img block w-full h-auto"
         />
         <div
           class="hero-full-overlay absolute inset-0 pointer-events-none"
         ></div>
       </section>
+
+      <div
+        class="section-divider mx-auto max-w-6xl w-full px-6"
+        role="separator"
+        aria-hidden="true"
+      >
+        <img src="/assets/img/divider.svg" alt="" />
+      </div>
 
       <div
         class="mx-auto max-w-6xl w-full px-6 py-10 lg:py-12 flex-1 flex flex-col justify-between gap-8"

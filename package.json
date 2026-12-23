@@ -1,0 +1,20 @@
+{
+  "name": "bdev-os-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "browser-sync start --server . --files \"*.html,assets/css/**/*.css,assets/scripts/**/*.js\" --no-notify --port 3000",
+    "test": "node --test --test-reporter=spec tests/markdown.test.mjs tests/site.test.mjs | node scripts/reporter-ci.test.mjs",
+    "test:ci": "node --test tests/markdown.test.mjs tests/site.test.mjs",
+    "build": "rm -rf dist && mkdir -p dist/assets/css dist/assets/scripts && html-minifier-terser --collapse-whitespace --remove-comments --minify-css true --minify-js true -o dist/index.html index.html && cleancss -o dist/assets/css/main.css assets/css/main.css && terser assets/scripts/app.js -c -m -o dist/assets/scripts/app.js && cp -f CNAME robots.txt sitemap.xml .nojekyll dist/ 2>/dev/null || true && ([ -d assets/images ] && cp -r assets/images dist/assets/ || true)",
+    "prod": "pnpm run build && serve dist -l 4173"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "clean-css-cli": "^5.6.3",
+    "html-minifier-terser": "^7.2.0",
+    "serve": "^14.2.4",
+    "terser": "^5.37.0"
+  }
+}

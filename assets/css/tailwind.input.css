@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-canvas: #09090b;
+  --color-surface: #18181b;
+  --color-surface-dark: #050507;
+  --color-surfaceDark: #050507;
+  --color-line: #27272a;
+  --color-ink: #fafafa;
+  --color-ink-muted: #a1a1aa;
+  --color-inkMuted: #a1a1aa;
+  --color-accent: #22d3ee;
+  --color-accent-purple: #a855f7;
+  --color-accentPurple: #a855f7;
+  --color-ok: #34d399;
+  --color-err: #f87171;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}

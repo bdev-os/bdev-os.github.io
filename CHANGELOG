@@ -1,0 +1,8 @@
+## What's Changed in v1.1.0
+
+- 🎨 Split styles into `assets/css/main.css` and scripts into `assets/scripts/app.js`, with Tailwind dark theme tokens
+- 🖼️ Scoped `assets/img/banner.webp` as full-width hero while keeping header, cards, and footer boxed (`max-w-6xl`)
+- 🧭 Replaced navbar brand text with `logo.png` and uppercased navigation links
+- ✨ Added favicons, Apple touch metadata, `site.webmanifest`, `robots.txt`, `sitemap.xml`, `theme-color`, and skip link
+- 🤖 Added `.github/workflows/pages.yml` targeting Node.js 24, minifying HTML/CSS/JS (`csso-cli` + `terser`), and deploying from `dist/` while preserving `public/`
+- 📋 Added `.github/ISSUE_TEMPLATE/config.yml` and `.github/pull_request_template.md`

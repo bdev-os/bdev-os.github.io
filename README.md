@@ -1,8 +1,9 @@
 <div align="center">
 
-  # BDEV Open Source Ecosystem <br/>(`bdev-os.github.io`)
+  # BDEV Open Source Ecosystem 
+  `bdev-os.github.io`
 
-  **Official GitHub Pages portal for [os.braco.dev](https://os.braco.dev) — Open-source tools, CLI utilities, and developer workflows by BRACODEV (`BDEV`).**
+  **Official GitHub Pages portal for [os.braco.dev](https://os.braco.dev) - Open-source tools, CLI utilities, and developer workflows by BRACODEV (`BDEV`).**
 
   [![Live Site](https://img.shields.io/badge/Portal-os.braco.dev-22d3ee?style=flat-square)](https://os.braco.dev)
   [![Brand Hub](https://img.shields.io/badge/Brand-braco.dev-a855f7?style=flat-square)](https://braco.dev/es)
@@ -36,7 +37,9 @@ GitHub Pages deploys automatically from the `main` branch using the custom domai
 - DNS `CNAME` record in Cloudflare: `os` -> `bdev-os.github.io`
 - Custom domain verified under **Settings > Verified and approved domains** (`os.braco.dev` and `braco.dev`)
 
-## Contact
+## Contact & Collaboration
 
-- General inquiries: `hi@braco.dev`
-- Technical & security: `dev@braco.dev`
+- **Web & Technical Blog:** [braco.dev](https://braco.dev)
+- **General inquiries:** `hi@braco.dev`
+- **Development & Security:** `dev@braco.dev`
+- **Lead Architect:** Brayan Rincón ([@bracodev](https://github.com/bracodev))

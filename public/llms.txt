@@ -1,0 +1,28 @@
+# BRACODEV (BDEV) — bdev-os & bdev-ia
+
+> Ecosistema de ingeniería, herramientas open source y agentes de IA mantenido por Brayan Rincón (BRACODEV / BDEV) desde Maracaibo, Venezuela.
+> Marca matriz: https://braco.dev | Open Source: https://os.braco.dev | IA & Agentes: https://ia.braco.dev
+
+## Identidad y convenciones
+- Organización matriz: BRACODEV (BDEV) — https://braco.dev
+- Estilo visual: tema oscuro (`#09090b`, `#18181b`), acentos `#22d3ee` (cian) y `#a855f7` (púrpura), tipografías Inter y JetBrains Mono.
+- Reglas de ingeniería: kebab-case en archivos y carpetas, commits con Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`), `pnpm` como gestor de paquetes y código limpio sin comentarios inline.
+
+## bdev-os (Open Source)
+- URL canónica: https://os.braco.dev
+- Repositorio portal: https://github.com/bdev-os/bdev-os.github.io
+- Gobernanza y activos: https://github.com/bdev-os/.github
+- Alcance: utilidades CLI, auditoría, automatización, documentación técnica y módulos reutilizables para flujos de ingeniería.
+
+## bdev-ia (IA, Agentes y Local LLM)
+- URL canónica: https://ia.braco.dev
+- Migración desde: `bracodev-ia` (manteniendo trazabilidad y redirecciones/enlaces actualizados)
+- Repositorio portal: https://github.com/bdev-ia/bdev-ia.github.io
+- Gobernanza y activos: https://github.com/bdev-ia/.github
+- Alcance: plugins y skills para agentes de código (OpenCode), orquestación de localización multi-LLM y modelos/flujos orientados a desarrollo.
+
+## Enlaces y contacto
+- Sitio principal y blog: https://braco.dev/es/
+- GitHub matriz: https://github.com/bracodev
+- GitHub IA: https://github.com/bracodev-ia
+- Contacto: hi@braco.dev
